@@ -13,6 +13,7 @@ members = [
     "crates/core-ext",
     "crates/platform",
     "crates/cli",
+    "crates/app-win",
     "xtask",
 ]
 

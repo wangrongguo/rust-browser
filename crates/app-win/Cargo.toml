@@ -1,0 +1,23 @@
+[package]
+name = "app-win"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "RustBrowser Windows 最小壳（W0：CI 构建 + CEF Views 顶层窗）"
+
+[[bin]]
+name = "rust-browser-win"
+path = "src/main.rs"
+
+# cef 只在 Windows 目标下编译：mac 上本 crate 是占位 stub，
+# 若不加 target 门会在 mac 上白编译一份 no-sandbox 的 C++ wrapper。
+# no-sandbox：W0 阶段避开 Windows sandbox 模式要求 bootstrap.exe 的复杂度，
+# crashpad / sandbox 实测放 W2（docs/Windows-移植方案.md）。
+# build-util 保留（与 cefsimple 同配置）。
+[target.'cfg(target_os = "windows")'.dependencies]
+cef = { version = "=158.1.1", default-features = false, features = ["build-util"] }
+
+[target.'cfg(target_os = "windows")'.build-dependencies]
+# 嵌入 application manifest（Windows 侧 CEF 的硬性要求）
+winres = "0.1"
