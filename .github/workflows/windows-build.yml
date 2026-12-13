@@ -42,17 +42,16 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          echo "## 构建日志尾部（最后 150 行）" >> "$GITHUB_STEP_SUMMARY"
-          {
-            echo '```'
+          { echo '```'
             tail -150 build-output.log 2>/dev/null || echo "(build-output.log 不存在)"
             echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-          { grep -E "^error(\[|:)|panicked at|thread '" build-output.log 2>/dev/null | tail -8
-            tail -5 build-output.log 2>/dev/null
+          } >> "$GITHUB_STEP_SUMMARY" || true
+          { grep -aE "^error(\[|:)|panicked at|thread '" build-output.log 2>/dev/null | tail -8 || true
+            echo "===TAIL==="
+            tail -10 build-output.log 2>/dev/null || true
           } | while IFS= read -r line; do
-            echo "::error::${line:0:900}"
-          done
+            echo "::error::${line:0:900}" || true
+          done || true
 
       - name: Smoke (--version)
         run: ./target/release/rust-browser-win.exe --version
