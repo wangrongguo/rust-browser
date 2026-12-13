@@ -22,7 +22,21 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Build (release)
-        run: cargo build --release -p app-win
+        # bash + pipefail：保住 cargo 的退出码；tee 落盘供失败诊断
+        shell: bash
+        run: set -o pipefail && cargo build --release -p app-win 2>&1 | tee build-output.log
+
+      # 失败时把日志尾部写进 Job Summary（公开页面匿名可读，沙箱环境无法走日志 API）
+      - name: Dump log tail on failure
+        if: failure()
+        shell: bash
+        run: |
+          {
+            echo "## 构建日志尾部（最后 150 行）"
+            echo '```'
+            tail -150 build-output.log 2>/dev/null || echo "(build-output.log 不存在)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Smoke (--version)
         run: ./target/release/rust-browser-win.exe --version
