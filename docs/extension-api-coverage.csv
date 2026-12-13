@@ -1,0 +1,40 @@
+api,result
+w.storage.local,ok
+w.storage.session,ok
+w.unlimitedStorage,ok
+w.i18n,en-US
+w.tabs.query,err:empty
+w.tabs.create,err:No current window
+w.scripting.executeScript,err:Cannot read properties of unde
+w.alarms,ok
+w.webNavigation,n/a:no-tabs
+w.cookies,ok
+w.contextMenus,ok
+w.declarativeNetRequest,ok
+w.notifications,ok
+w.downloads,ok
+w.idle,idle
+w.management,ok
+w.offscreen,ok
+w.fontSettings,ok
+w.commands,err:Cannot read properties of unde
+w.action,ok
+w.webRequest,ok
+w.tabs.sendMessage,n/a:no-tabs
+w.identity,ok
+w.sidePanel,ok
+w.search,ok
+w.nativeMessaging,ok
+w.userScripts,missing
+w.tabGroups,ok
+w.debugger,ok
+w.printerProvider,ok
+w.proxy,ok
+w.webAuthenticationProxy,ok
+w.gcm,ok
+w.favicon,ok
+cs.runtime,abefckapecgdjlnfngokjahagdofneah
+cs.i18n,en-US
+cs.tabs,missing
+cs.scripting,ok
+cs.storage,ok

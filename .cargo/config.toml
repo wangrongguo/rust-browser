@@ -1,0 +1,17 @@
+# 让 `cef-dll-sys` 的构建脚本稳定找到本仓库自带的 cmake / ninja。
+#
+# 背景：这台机器没有 Homebrew（沙箱内 `sandbox_apply: Operation not permitted`，
+# 也装不了）。cmake 3.31 与 ninja 1.13 是从 PyPI wheel 里解压到 `.tools/bin` 的，
+# 不在 PATH 上。如果不固化，每次 `cargo build` 都要先手动 `export PATH`，
+# 否则 cef-dll-sys 会 panic：`is cmake not installed?`（P1 复现过的坑）。
+#
+# `relative = true` 表示相对本文件所在目录解析，因此与 checkout 位置无关。
+
+[env]
+CMAKE = { value = ".tools/bin/cmake", relative = true }
+# CMake 通过该环境变量定位构建器，等价于 `-DCMAKE_MAKE_PROGRAM=...`
+CMAKE_MAKE_PROGRAM = { value = ".tools/bin/ninja", relative = true }
+
+# M6.1：标准 xtask 模式——`cargo xtask <cmd>` 等价 `cargo run -p xtask -- <cmd>`。
+[alias]
+xtask = "run -p xtask --"

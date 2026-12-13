@@ -1,0 +1,17 @@
+[package]
+name = "core-bookmarks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Chrome 书签文件的 checksum 用的就是 MD5（Chromium `bookmark_codec.cc`）。
+# 用 RustCrypto 的实现，不自己写 MD5（开发文档 §11「禁止自实现密码学」）。
+# 选 0.10.6：它不声明 MSRV，依赖的 `digest 0.10.7` 已在锁文件里（sha1 用的同一个），
+# 不引入新的传递依赖；0.11 起 MSRV 抬到 1.85，超出本 workspace 的 1.80。
+md-5 = "0.10.6"

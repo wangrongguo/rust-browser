@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>登录测试</title>
+<style>
+  body { font-family: sans-serif; display: grid; place-items: center; height: 100vh; margin: 0; }
+  form { display: grid; gap: 12px; width: 280px; }
+  input, button { padding: 8px; font-size: 14px; }
+</style>
+</head>
+<body>
+<form id="f" action="#" method="post">
+  <h3>RustBrowser 登录测试页</h3>
+  <input type="text" name="username" id="user" placeholder="用户名" autocomplete="username">
+  <input type="password" name="password" id="pass" placeholder="密码" autocomplete="current-password">
+  <button type="submit">登录</button>
+</form>
+<script>
+  // 阻止真实提交（页面留在原地），但 submit 事件必须真实触发。
+  document.getElementById('f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('f').dataset.submitted = '1';
+  });
+</script>
+</body>
+</html>

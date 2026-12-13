@@ -1,0 +1,17 @@
+[package]
+name = "core-history"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bridge.workspace = true
+thiserror.workspace = true
+# 解析 `visits.space_id` 字符串（冗余列落盘的是 UUID 的字符串形式）。
+uuid.workspace = true
+# 历史库用 SQLite：要事务与崩溃安全，自己写索引文件得不偿失。
+# `bundled` = 静态编译 SQLite，macOS 上不依赖系统 libsqlite3。
+# 版本与 `cli` crate 里已有的一致（同一份 Cargo.lock，不新增传递依赖）。
+rusqlite = { version = "0.32", features = ["bundled"] }

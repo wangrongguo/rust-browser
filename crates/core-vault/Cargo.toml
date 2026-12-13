@@ -1,0 +1,27 @@
+[package]
+name = "core-vault"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bridge.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+uuid.workspace = true
+sha2.workspace = true
+
+# Chrome `v10` 导入所需的纯 Rust 加密原语（无 OpenSSL 依赖）
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+pbkdf2 = { version = "0.12", features = ["hmac"] }
+sha1 = "0.10"
+
+# M5.1 落盘信封：AES-256-GCM 认证加密 + 随机 nonce/salt
+aes-gcm = "0.10"
+getrandom = "0.2"
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

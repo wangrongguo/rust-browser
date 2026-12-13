@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Rust Browser Password Bridge (PoC)",
+  "version": "0.1.0",
+  "description": "M0 验证用最小 MV3 扩展：确认 CEF 里 isolated world 注入与 messaging 是否可用。",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "nativeMessaging",
+    "alarms",
+    "webNavigation",
+    "cookies",
+    "declarativeNetRequest",
+    "contextMenus",
+    "sidePanel",
+    "offscreen",
+    "identity",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "src/worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

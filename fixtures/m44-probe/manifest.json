@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "M4.4 Compat Probe",
+  "version": "1.0.0",
+  "description": "Top-20 extension API compatibility probe",
+  "permissions": [
+    "storage", "unlimitedStorage", "tabs", "scripting", "alarms",
+    "webNavigation", "cookies", "identity", "offscreen", "contextMenus",
+    "sidePanel", "notifications", "downloads", "idle", "management",
+    "userScripts", "fontSettings", "search", "webRequest", "activeTab",
+    "declarativeNetRequest", "nativeMessaging", "debugger", "tabGroups",
+    "printerProvider", "proxy", "webAuthenticationProxy", "gcm",
+    "clipboardWrite", "clipboardRead", "favicon"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "action": { "default_title": "m44 probe" },
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [
+    { "matches": ["http://127.0.0.1:8765/*"], "js": ["cs.js"] }
+  ]
+}

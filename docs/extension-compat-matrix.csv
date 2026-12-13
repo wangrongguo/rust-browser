@@ -1,0 +1,83 @@
+Top-20 扩展兼容矩阵（2026-12 Chrome Web Store 用户量榜，M4.4 实测口径）
+  扩展                                       用户量      判定           缺口
+  Adobe Acrobat                            353M     ✓ 可用         
+  McAfee WebAdvisor                        173M     ✓ 可用         
+  Application Launcher For Drive           105M     ✓ 可用         
+  迅雷下载助手                                   88M      ✓ 可用         
+  AdBlock                                  65M      ✓ 可用         
+  Chrome Remote Desktop                    42M      ✓ 可用         
+  Adblock Plus                             40M      ✓ 可用         
+  Grammarly                                40M      ✓ 可用         
+  Google 翻译                                39M      ✓ 可用         
+  Microsoft Single Sign On                 37M      ✓ 可用         
+  Claude                                   27M      ✓ 可用         
+  uBlock Origin Lite                       23M      ✗ 不可用        scripting(受限); userScripts(缺失)
+  IDM Integration Module                   22M      ✓ 可用         
+  Cisco Webex Extension                    22M      ✓ 可用         
+  Read&Write                               21M      ✓ 可用         
+  Imprivata Enterprise Access Management   20M      ✓ 可用         
+  Kami                                     19M      ✓ 可用         
+  Kaspersky Protection                     19M      ✓ 可用         
+  ClassLink OneClick                       18M      ✓ 可用         
+  AdGuard AdBlocker                        17M      ✗ 不可用        tabs(受限); webNavigation(未验证); scripting(受限); userScripts(缺失)
+
+API 支持表（M4.4 探针实测，39 项）：
+  ✓ storage.local            roundtrip 实测
+  ✓ storage.session          roundtrip 实测
+  ✓ unlimitedStorage         6MB 写入实测
+  ✓ i18n                     getUILanguage 返回 en-US
+  ✓ cookies                  set/get/remove 实测
+  ✓ contextMenus             create/removeAll 实测
+  ✓ declarativeNetRequest    动态规则注册+回读实测（含 WithHostAccess 同族）
+  ✓ notifications            create/clear 实测
+  ✓ downloads                data: URL 下载+erase 实测
+  ✓ idle                     queryState 返回 idle
+  ✓ management               getSelf 返回自身
+  ✓ offscreen                createDocument/close 实测
+  ✓ fontSettings             getFont 实测
+  ✓ action                   setTitle/getTitle 实测
+  ✓ webRequest               addListener/remove 实测（观察模式）
+  ✓ identity                 对象存在（getProfileUserInfo 依赖登录）
+  ✓ sidePanel                对象存在（setOptions）
+  ✓ search                   对象存在（query）
+  ✓ nativeMessaging          sendNativeMessage 对象存在（无宿主实测）
+  ✓ tabGroups                对象存在
+  ✓ debugger                 对象存在
+  ✓ printerProvider          对象存在
+  ✓ proxy                    对象存在
+  ✓ webAuthenticationProxy   对象存在
+  ✓ gcm                      对象存在
+  ✓ favicon                  getURL 存在
+  ✓ alarms                   create/get/clear 实测（复跑确认）
+  ✓ activeTab                权限语义，与 scripting 同源
+  ◐ tabs                     tabs.query/create 返回空（CEF 未接线 tabs management）
+  ◐ scripting                content script 侧 chrome.scripting 存在；主世界注入待 tabId 通道验证
+  ? webNavigation            getFrame 需 tabId，CEF tabs 查询为空无法验证
+  ? tabs.sendMessage         需 tabId，CEF tabs 查询为空无法验证
+  ? scripting.executeScript  需 tabId，CEF tabs 查询为空无法验证
+  ✗ userScripts              对象不存在
+  ✗ commands                 对象不存在
+  ✗ cs.tabs                  MV3 content script 语义本就无 tabs
+
+可用率（Verified + Partial / 20）：90%（DoD ≥ 70%）
+extension,users,result,caveats
+Adobe Acrobat,353M,verified,
+McAfee WebAdvisor,173M,verified,
+Application Launcher For Drive,105M,verified,
+迅雷下载助手,88M,verified,
+AdBlock,65M,verified,
+Chrome Remote Desktop,42M,verified,
+Adblock Plus,40M,verified,
+Grammarly,40M,verified,
+Google 翻译,39M,verified,
+Microsoft Single Sign On,37M,verified,
+Claude,27M,verified,
+uBlock Origin Lite,23M,unsupported,scripting(受限);userScripts(缺失)
+IDM Integration Module,22M,verified,
+Cisco Webex Extension,22M,verified,
+Read&Write,21M,verified,
+Imprivata Enterprise Access Management,20M,verified,
+Kami,19M,verified,
+Kaspersky Protection,19M,verified,
+ClassLink OneClick,18M,verified,
+AdGuard AdBlocker,17M,unsupported,tabs(受限);webNavigation(未验证);scripting(受限);userScripts(缺失)

@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "RustBrowser 密码助手",
+  "version": "1.0.0",
+  "description": "登录表单检测与凭据捕获（内置扩展，M5）",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "incognito": "spanning",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["cs.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

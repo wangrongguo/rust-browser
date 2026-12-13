@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>乙：换页后标题应跟着变</title>
+  </head>
+  <body style="font: 16px/1.6 -apple-system; padding: 24px">
+    <h1>乙</h1>
+    <p>
+      本页用于验证「同一标签内导航后标题更新」。3 秒后会自动跳到丙页，
+      届时标签文字应从「乙…」变成「丙…」。
+    </p>
+    <script>
+      setTimeout(() => {
+        location.href = "tab-c.html";
+      }, 3000);
+    </script>
+  </body>
+</html>

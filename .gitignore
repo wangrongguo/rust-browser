@@ -1,0 +1,30 @@
+/target
+**/*.rs.bk
+.DS_Store
+
+# CEF 二进制与构建产物（约 1.2 GB，不进仓库）
+/cef
+/cef.tar.bz2
+/crates/app/cef
+/crates/app/cef_*_*.tar.bz2
+**/cef/libcef.dll
+**/cef/*.so
+**/cef/*.dylib
+**/cef/Chromium Embedded Framework.framework
+
+# 扩展构建产物
+/ext-password/dist
+/ext-password/node_modules
+
+# 本地调试数据
+/.dev-profile
+/logs
+
+# 发布产物（约 1.2 GB：.app / zip / DMG / 备份），由 `cargo xtask release` 生成
+/dist
+
+# .tools 里只进自包含的 bin+share（43MB），pip 原始布局不进
+/.tools/unpacked
+
+# 更新测试备份目录
+*.rb-bak

@@ -1,0 +1,5 @@
+[toolchain]
+# 开发文档 §2：MSRV 1.80，本机实际 1.86.0。
+# 这里跟 stable，CI 用 rust-version 卡下限；不锁死具体版本以免每次换机重下工具链。
+channel = "stable"
+components = ["rustfmt", "clippy"]

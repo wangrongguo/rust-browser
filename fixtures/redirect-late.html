@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>延迟跳转样本</title>
+</head>
+<body>
+  <h1>延迟跳转样本</h1>
+  <p>本页会在 <b>6 秒后</b>跳到 <code>tab-c.html</code>。</p>
+  <p>用途：验证 M1.8 的"地址栏正在编辑时不覆盖"。</p>
+  <p>时序要求：跳转必须发生在**用户填词之后**——所以延迟要大于验收脚本里
+     填词的时间点（3.6s），且小于回读时间点（8s）。</p>
+  <script>
+    setTimeout(function () {
+      location.href = 'tab-c.html';
+    }, 6000);
+  </script>
+</body>
+</html>

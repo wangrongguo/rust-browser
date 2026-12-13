@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>崩溃样本：强杀渲染进程</title>
+</head>
+<body>
+  <h1>崩溃样本</h1>
+  <p>本页面会跳到 <code>chrome://kill</code>，强杀自己的渲染进程。</p>
+  <p>用于验证 M1 DoD：<b>单 Tab 崩溃不影响其余标签</b>。</p>
+  <script>
+    // chrome://kill 会终止当前渲染进程（Chrome runtime 下有效）。
+    // setTimeout 是为了让本页先完成加载、让 CEF 收到一次正常的 on_load_end，
+    // 之后再崩——这样"崩溃"和"正常关闭"在日志里不会混为一谈。
+    setTimeout(function () {
+      location.href = 'chrome://kill';
+    }, 800);
+  </script>
+</body>
+</html>

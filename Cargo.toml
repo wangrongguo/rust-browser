@@ -1,0 +1,62 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/app",
+    "crates/shell",
+    "crates/bridge",
+    "crates/core-tabs",
+    "crates/core-space",
+    "crates/core-bookmarks",
+    "crates/core-history",
+    "crates/core-vault",
+    "crates/core-autofill",
+    "crates/core-ext",
+    "crates/platform",
+    "crates/cli",
+    "xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "Apache-2.0 OR MIT"
+publish = false
+
+[workspace.dependencies]
+# 内部 crate
+bridge = { path = "crates/bridge" }
+platform = { path = "crates/platform" }
+core-tabs = { path = "crates/core-tabs" }
+core-space = { path = "crates/core-space" }
+core-bookmarks = { path = "crates/core-bookmarks" }
+core-history = { path = "crates/core-history" }
+core-vault = { path = "crates/core-vault" }
+core-autofill = { path = "crates/core-autofill" }
+core-ext = { path = "crates/core-ext" }
+shell = { path = "crates/shell" }
+
+# 第三方（P0 只引入必需的最小集，CEF 在 P1 引入）
+# 工具链已升到 1.100（原先 1.86 无法满足 cef 的传递依赖），不再需要锁 uuid 版本。
+uuid = { version = "1", features = ["v4"] }
+anyhow = "1"
+thiserror = "2"
+zeroize = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# M4.2 CRX3 签名校验（Ed25519 proof + zip 解包），RustCrypto 系与 bookmarks 的 MD5 一致
+sha2 = "0.10"
+ed25519-dalek = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[profile.dev]
+# CEF 的 debug 构建体积大且慢，业务层保持默认即可
+opt-level = 0
+debug = 1
+
+[profile.release]
+# M6.1 发布构建：thin LTO 减体积；debug=1 保留行号表，给 M6.4 崩溃符号化留料。
+# panic 保持默认 unwind——abort 会改变崩溃行为，须与 M1.7 teardown 结论联测后另行评估。
+lto = "thin"
+debug = 1

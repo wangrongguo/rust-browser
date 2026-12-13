@@ -1,0 +1,22 @@
+[package]
+name = "cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "rbcli"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+bridge.workspace = true
+core-bookmarks.workspace = true
+core-history.workspace = true
+core-ext.workspace = true
+core-space.workspace = true
+platform.workspace = true
+core-vault.workspace = true
+rusqlite = { version = "0.32", features = ["bundled"] }
