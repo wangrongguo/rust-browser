@@ -21,9 +21,20 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
+      # os error 193 诊断：cmake crate 解析到的 cmake 不是合法 Win32 程序
+      - name: Diagnose cmake/ninja
+        shell: pwsh
+        run: |
+          Get-Command cmake -All -ErrorAction SilentlyContinue | Format-Table Name, Source -AutoSize | Out-String | Write-Host
+          Get-Command ninja -All -ErrorAction SilentlyContinue | Format-Table Name, Source -AutoSize | Out-String | Write-Host
+          & "C:\Program Files\CMake\bin\cmake.exe" --version
+
       - name: Build (release)
-        # bash + pipefail：保住 cargo 的退出码；tee 落盘供失败诊断
+        # bash + pipefail：保住 cargo 的退出码；tee 落盘供失败诊断。
+        # CMAKE 显式钉住完整路径：绕开 PATH 解析到非 Win32 可执行的问题（os error 193）
         shell: bash
+        env:
+          CMAKE: 'C:\Program Files\CMake\bin\cmake.exe'
         run: set -o pipefail && cargo build --release -p app-win 2>&1 | tee build-output.log
 
       # 失败时把错误行转成注解（匿名 API 可读）+ 汇总写进 Job Summary
