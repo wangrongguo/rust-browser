@@ -26,17 +26,22 @@ jobs:
         shell: bash
         run: set -o pipefail && cargo build --release -p app-win 2>&1 | tee build-output.log
 
-      # 失败时把日志尾部写进 Job Summary（公开页面匿名可读，沙箱环境无法走日志 API）
-      - name: Dump log tail on failure
+      # 失败时把错误行转成注解（匿名 API 可读）+ 汇总写进 Job Summary
+      - name: Report errors on failure
         if: failure()
         shell: bash
         run: |
+          echo "## 构建日志尾部（最后 150 行）" >> "$GITHUB_STEP_SUMMARY"
           {
-            echo "## 构建日志尾部（最后 150 行）"
             echo '```'
             tail -150 build-output.log 2>/dev/null || echo "(build-output.log 不存在)"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          { grep -E "^error(\[|:)|panicked at|thread '" build-output.log 2>/dev/null | tail -8
+            tail -5 build-output.log 2>/dev/null
+          } | while IFS= read -r line; do
+            echo "::error::${line:0:900}"
+          done
 
       - name: Smoke (--version)
         run: ./target/release/rust-browser-win.exe --version
