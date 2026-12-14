@@ -59,16 +59,17 @@ jobs:
       - name: Assemble artifact
         shell: pwsh
         run: |
-          $stage = "dist/win/RustBrowser-win-x64"
-          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          try {
+            $stage = "dist/win/RustBrowser-win-x64"
+            New-Item -ItemType Directory -Force -Path $stage | Out-Null
 
           # 主程序
           Copy-Item target/release/rust-browser-win.exe $stage/
 
-          # CEF 运行时：cef-dll-sys 下载解压在 build/<pkg>/out/cef_windows_x86_64
-          # （命名规则 cef_{os}_{arch}，见 download-cef OsAndArch Display）
-          $cefDir = Get-ChildItem target/release/build -Directory -Filter "cef-dll-sys-*" |
-            ForEach-Object { Get-ChildItem $_.FullName -Directory -Filter "cef_windows*" -Recurse } |
+          # CEF 运行时：cef-dll-sys 下载解压在 build/**/out/cef_windows_x86_64
+          # 注意新版 Cargo 布局是 build/cef-dll-sys/<hash>/（两层，不是 cef-dll-sys-<hash>），
+          # 所以直接递归找 cef_windows* 目录，不依赖包目录命名
+          $cefDir = Get-ChildItem target/release/build -Recurse -Directory -Filter "cef_windows*" |
             Select-Object -First 1
           if (-not $cefDir) { throw "找不到 CEF 目录" }
           Write-Host "CEF dir: $($cefDir.FullName)"
@@ -77,6 +78,11 @@ jobs:
           Copy-Item "$($cefDir.FullName)/*" $stage/ -Recurse -Force
 
           Get-ChildItem $stage | Format-Table Name, Length -AutoSize | Out-String | Write-Host
+          } catch {
+            # 失败信息转 ::error:: 注解（匿名可读，api.github.com 被沙箱挡时靠它诊断）
+            Write-Host "::error::Assemble artifact 失败: $($_.Exception.Message)"
+            throw
+          }
 
       - name: Zip
         shell: pwsh
