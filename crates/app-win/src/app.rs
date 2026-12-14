@@ -121,8 +121,14 @@ wrap_window_delegate! {
 
         fn on_window_created(&self, window: Option<&mut Window>) {
             // 窗口一就位：挂浏览器视图 → 居中 → 显示
+            //
+            // ⚠ 借用守卫必须先绑定到变量：写成
+            // `let Some(bv) = self.browser_view.borrow().as_ref() else ...`
+            // 的话，`borrow()` 产生的临时 Ref 在该 let 语句结束就被销毁，
+            // bv 指向已释放的临时值 → E0716（CI 上踩过的坑）。
             let Some(w) = window else { return };
-            let Some(bv) = self.browser_view.borrow().as_ref() else { return };
+            let bv_guard = self.browser_view.borrow();
+            let Some(bv) = bv_guard.as_ref() else { return };
             let mut view = View::from(bv);
             w.add_child_view(Some(&mut view));
             w.center_window(None);
