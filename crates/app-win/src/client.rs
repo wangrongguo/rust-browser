@@ -10,7 +10,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 static LIVE_BROWSERS: AtomicUsize = AtomicUsize::new(0);
 
 wrap_client! {
-    struct WinClient {}
+    // pub(crate)：app.rs 跨模块引用 crate::client::WinClient
+    pub(crate) struct WinClient {}
     impl Client {
         fn life_span_handler(&self) -> Option<LifeSpanHandler> {
             Some(WinLifeSpanHandler::new())

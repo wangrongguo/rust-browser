@@ -12,7 +12,9 @@ use std::cell::RefCell;
 // ---------------------------------------------------------------------------
 
 wrap_app! {
-    struct BrowserApp {}
+    // pub(crate)：win.rs 跨模块 `use crate::app::BrowserApp` 需要可见性
+    // （mac 侧 BrowserApp 与调用点同模块所以没这个问题）
+    pub(crate) struct BrowserApp {}
     impl App {
         fn on_before_command_line_processing(
             &self,
@@ -70,7 +72,7 @@ fn create_main_window() {
         .unwrap_or_else(|| "https://example.com/".to_string());
     println!("[rb-win] loading {url}");
 
-    let url = CefString::from(&url);
+    let url = CefString::from(url.as_str());
     let settings = BrowserSettings::default();
     let mut client = crate::client::WinClient::new();
     let mut view_delegate = MainBrowserViewDelegate::new();
